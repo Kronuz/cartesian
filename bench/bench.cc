@@ -151,7 +151,10 @@ int main(int argc, char** argv) {
 	std::mt19937_64 rng(3);
 	std::normal_distribution<double> g;
 	std::vector<Cartesian> pts;
-	for (size_t i = 0; i < n; ++i) pts.emplace_back(g(rng), g(rng), g(rng));
+	for (size_t i = 0; i < n; ++i) {
+		const double x = g(rng), y = g(rng), z = g(rng);
+		pts.emplace_back(x, y, z);
+	}
 	if (compare || check_only) {
 		if (!check(pts)) {
 			std::printf("same-results check FAILED\n");
